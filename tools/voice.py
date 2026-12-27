@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Voix off : synthèse locale (Kyutai TTS 1.6B), contrôle par reconnaissance vocale, calage mot à mot.
+"""Voix off : synthèse locale (Kyutai TTS 1.6B) ou ElevenLabs, contrôle par reconnaissance vocale, calage mot à mot.
 usage : voice.py videos/<nom> [identifiants de phrases à refaire]
-Lit script.json, garde les prises dans prises/, écrit vo.wav et timing.json. TFM_PRISES : nombre de prises (2 par défaut)."""
+Lit script.json, garde les prises dans prises/, écrit vo.wav et timing.json. TFM_PRISES : nombre de prises (2 par défaut, 1 avec ElevenLabs).
+Voix : clé "voix" de script.json. "elevenlabs:<identifiant>" utilise l'abonnement ElevenLabs et consomme des crédits ; "modele" et "reglages" sont facultatifs.
+La clé API n'est jamais écrite ici : le secret réseau de l'environnement l'ajoute aux requêtes, sinon la variable ELEVENLABS_API_KEY."""
 import sys,json,glob,os,re,unicodedata,difflib,numpy as np,soundfile as sf,sherpa_onnx as s
 V=os.environ.get('TFM_VOICES',os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'voices'))+'/';D=sys.argv[1].rstrip('/')+'/';S=json.load(open(D+'script.json'))
 one=lambda p:glob.glob(V+p)[0]+'/'
@@ -14,9 +16,22 @@ def words(a,sr):
         if t.startswith(' ') or not w:w.append([t.strip(),ts])
         else:w[-1][0]+=t
     return w,st.result.text
-K=os.environ.get('TFM_KYUTAI',V+'kyutai-tts-1.6b-en_fr').rstrip('/')+'/';VOIX=S.get('voix','5476_3103_000072-0001_enhanced');NP=int(os.environ.get('TFM_PRISES','2'));PR=D+'prises/'+VOIX+'/'
+K=os.environ.get('TFM_KYUTAI',V+'kyutai-tts-1.6b-en_fr').rstrip('/')+'/';VOIX=S.get('voix','5476_3103_000072-0001_enhanced');EL=VOIX.startswith('elevenlabs:');NP=int(os.environ.get('TFM_PRISES','1' if EL else '2'));PR=D+'prises/'+VOIX.replace(':','-')+'/'
 def propre(a):
     e=np.where(np.convolve(abs(a),np.ones(480)/480,'same')>.006)[0];return a[max(0,e[0]-600):e[-1]+1500] if len(e) else a
+def elevenlabs(todo):   # une requête par phrase ; le total de caractères est plafonné avant tout envoi
+    import urllib.request,urllib.error,subprocess
+    n=sum(len(x) for x,_ in todo);lim=int(os.environ.get('TFM_MAX_CARACTERES','2000'));print('ElevenLabs :',n,'caractères à synthétiser',flush=True)
+    if n>lim:sys.exit(f'Arrêt : {n} caractères dépassent le plafond de {lim} (TFM_MAX_CARACTERES).')
+    for x,f in todo:
+        q=dict(text=x,model_id=S.get('modele','eleven_multilingual_v2'))
+        if q['model_id']!='eleven_multilingual_v2':q['language_code']='fr'   # non pris en charge par multilingual_v2
+        if 'reglages' in S:q['voice_settings']=S['reglages']
+        rq=urllib.request.Request('https://api.elevenlabs.io/v1/text-to-speech/'+VOIX.split(':',1)[1]+'?output_format=mp3_44100_128',json.dumps(q).encode(),{'Content-Type':'application/json','xi-api-key':os.environ.get('ELEVENLABS_API_KEY','secret-reseau')})
+        try:mp3=urllib.request.urlopen(rq,timeout=120).read()
+        except urllib.error.HTTPError as e:sys.exit(f'ElevenLabs a refusé la requête ({e.code}) : {e.read()[:400].decode(errors="replace")}')
+        o=subprocess.run(['ffmpeg','-v','error','-i','-','-ac','1','-ar','44100','-f','f32le','-'],input=mp3,capture_output=True,check=True).stdout
+        sf.write(f,propre(np.frombuffer(o,np.float32)),44100)
 def enregistrer(todo):   # todo : [(texte, fichier)] ; toutes les phrases d'un lot sont synthétisées ensemble
     import torch;from moshi.models.loaders import CheckpointInfo;from moshi.models.tts import TTSModel
     torch.manual_seed(int.from_bytes(os.urandom(3),'big') if len(sys.argv)>2 else 3)
@@ -29,8 +44,8 @@ def enregistrer(todo):   # todo : [(texte, fichier)] ; toutes les phrases d'un l
 os.makedirs(PR,exist_ok=True);todo=[]
 for l in S['lines']:
     have=glob.glob(PR+l['id']+'-*.wav')
-    if l['id'] in sys.argv[2:] or len(have)<NP:todo+=[(l['say'],f"{PR}{l['id']}-{len(have)+j}.wav") for j in range(NP*(3 if l['id'] in sys.argv[2:] else 1))]
-if todo:enregistrer(todo)
+    if l['id'] in sys.argv[2:] or len(have)<NP:todo+=[(l['say'],f"{PR}{l['id']}-{len(have)+j}.wav") for j in range(NP*(3 if l['id'] in sys.argv[2:] and not EL else 1))]
+if todo:(elevenlabs if EL else enregistrer)(todo)
 if os.environ.get('TFM_SYNTHESE_SEULE'):sys.exit()
 t=0;out=[];W=[];L=[]
 for i,l in enumerate(S['lines']):
