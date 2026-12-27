@@ -1,0 +1,18 @@
+{
+ "title": "Comprendre les agents IA en 30 secondes",
+ "style": "3D isométrique",
+ "music": {
+  "bpm": 104,
+  "timbre": "pluck",
+  "batterie": "pulse",
+  "depart": "objectif"
+ },
+ "lines":[
+  {"id": "hook", "say": "Un chatbot vous répond. Un agent IA, lui, fait le travail à votre place.", "show": "Un chatbot vous répond. Un agent IA, lui, fait le travail à votre place."},
+  {"id": "objectif", "say": "Donnez-lui un objectif : relancer les factures impayées.", "show": "Donnez-lui un objectif : relancer les factures impayées."},
+  {"id": "boucle", "say": "Il planifie les étapes, il agit dans vos outils, puis il vérifie le résultat. Et si besoin, il recommence.", "show": "Il planifie les étapes, il agit dans vos outils, puis il vérifie le résultat. Et si besoin, il recommence."},
+  {"id": "valide", "say": "Vous gardez la main : rien ne part sans votre validation.", "show": "Vous gardez la main : rien ne part sans votre validation."},
+  {"id": "recap", "say": "Un objectif, des outils, un contrôle : voilà un agent IA.", "show": "Un objectif, des outils, un contrôle : voilà un agent IA."},
+  {"id": "cta", "say": "Pour apprendre à vous en servir, rendez-vous sur Training For Me, point F R.", "show": "Pour apprendre à vous en servir, rendez-vous sur TrainingForMe.fr"}
+ ]
+}

@@ -1,0 +1,6 @@
+node_modules/
+py/
+voices/
+build/
+out/
+mix.wav

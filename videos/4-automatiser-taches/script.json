@@ -1,0 +1,67 @@
+{
+ "title": "Comment automatiser ses tâches répétitives",
+ "style": "infographie",
+ "music": {
+  "bpm": 100,
+  "timbre": "touche",
+  "batterie": "groove",
+  "depart": "s1",
+  "accords": [
+   [
+    [
+     55,
+     59,
+     62,
+     66
+    ],
+    31
+   ],
+   [
+    [
+     52,
+     59,
+     62,
+     67
+    ],
+    28
+   ],
+   [
+    [
+     48,
+     59,
+     64,
+     67
+    ],
+    36
+   ],
+   [
+    [
+     50,
+     57,
+     60,
+     66
+    ],
+    38
+   ]
+  ],
+  "motif": [
+   0,
+   2,
+   null,
+   3,
+   1,
+   null,
+   2,
+   3
+  ],
+  "graine": 14
+ },
+ "lines":[
+  {"id": "hook", "say": "Dix minutes chaque jour sur la même tâche, c'est plus de trente-six heures par an.", "show": "Dix minutes chaque jour sur la même tâche, c’est plus de 36 heures par an.", "heard": "Dix minutes chaque jour sur la même tâche, c’est plus de trente-six heures par an."},
+  {"id": "s1", "say": "Pour les récupérer, commencez par lister ce qui revient chaque semaine.", "show": "Pour les récupérer, commencez par lister ce qui revient chaque semaine."},
+  {"id": "s2", "say": "Gardez les tâches simples, fréquentes, avec des règles claires.", "show": "Gardez les tâches simples, fréquentes, avec des règles claires."},
+  {"id": "s3", "say": "Ensuite, reliez un déclencheur à une action. Un formulaire arrive, la réponse part toute seule.", "show": "Ensuite, reliez un déclencheur à une action. Un formulaire arrive, la réponse part toute seule."},
+  {"id": "s4", "say": "Testez sur quelques cas, corrigez, puis laissez tourner.", "show": "Testez sur quelques cas, corrigez, puis laissez tourner."},
+  {"id": "cta", "say": "Pour apprendre à le faire, rendez-vous sur Training For Me, point F R.", "show": "Pour apprendre à le faire, rendez-vous sur TrainingForMe.fr"}
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "title": "Pourquoi développer ses compétences numériques",
+ "style": "minimaliste-premium",
+ "music": {
+  "bpm": 84,
+  "timbre": "piano",
+  "batterie": "air",
+  "depart": "pour",
+  "accords": [
+   [
+    [
+     60,
+     64,
+     67,
+     71
+    ],
+    36
+   ],
+   [
+    [
+     57,
+     60,
+     64,
+     67
+    ],
+    33
+   ],
+   [
+    [
+     53,
+     60,
+     64,
+     69
+    ],
+    29
+   ],
+   [
+    [
+     55,
+     59,
+     62,
+     67
+    ],
+    31
+   ]
+  ],
+  "motif": [
+   0,
+   null,
+   2,
+   3,
+   null,
+   1,
+   2,
+   null
+  ],
+  "graine": 15
+ },
+ "lines":[
+  {"id": "hook", "say": "D'ici deux mille trente, trente-neuf pour cent des compétences clés vont changer, selon les employeurs.", "show": "D’ici 2030, 39 % des compétences clés vont changer, selon les employeurs.", "heard": "D’ici 2030, 39 % des compétences clés vont changer, selon les employeurs."},
+  {"id": "cent", "say": "Sur cent travailleurs, cinquante-neuf auront besoin de se former.", "show": "Sur 100 travailleurs, 59 auront besoin de se former.", "heard": "Sur 100 travailleurs, 59 auront besoin de se former."},
+  {"id": "pour", "say": "Développer ses compétences numériques, c'est gagner en autonomie, avancer plus vite, et garder le choix.", "show": "Développer ses compétences numériques, c’est gagner en autonomie, avancer plus vite, et garder le choix."},
+  {"id": "petit", "say": "Et tout commence petit : une compétence, un projet concret, puis le suivant.", "show": "Et tout commence petit : une compétence, un projet concret, puis le suivant."},
+  {"id": "cta", "say": "Faites le premier pas, rendez-vous sur Training For Me, point F R.", "show": "Faites le premier pas, rendez-vous sur TrainingForMe.fr"}
+ ]
+}

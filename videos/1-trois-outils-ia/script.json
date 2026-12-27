@@ -1,0 +1,67 @@
+{
+ "title": "Trois outils IA pour gagner du temps au travail",
+ "style": "demo-interface",
+ "music": {
+  "bpm": 112,
+  "timbre": "marimba",
+  "batterie": "pulse",
+  "depart": "o1",
+  "accords": [
+   [
+    [
+     57,
+     61,
+     64,
+     68
+    ],
+    33
+   ],
+   [
+    [
+     54,
+     57,
+     61,
+     64
+    ],
+    30
+   ],
+   [
+    [
+     50,
+     57,
+     62,
+     66
+    ],
+    38
+   ],
+   [
+    [
+     52,
+     59,
+     64,
+     66
+    ],
+    28
+   ]
+  ],
+  "motif": [
+   0,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2
+  ],
+  "graine": 11
+ },
+ "lines":[
+  {"id": "hook", "say": "Trois outils IA pour gagner du temps au travail, dès aujourd'hui.", "show": "Trois outils IA pour gagner du temps au travail, dès aujourd’hui."},
+  {"id": "o1", "say": "Le premier, c'est Perplexity. Vous posez une question, il cherche sur le web, et il cite ses sources.", "show": "Le premier, c’est Perplexity. Vous posez une question, il cherche sur le web, et il cite ses sources."},
+  {"id": "o2", "say": "Le deuxième, Gemini Notebook. Vous ajoutez vos documents, il répond en montrant le passage exact.", "show": "Le deuxième, Gemini Notebook. Vous ajoutez vos documents, il répond en montrant le passage exact."},
+  {"id": "o3", "say": "Le troisième, Vibe, de Mistral. Il analyse vos tableaux et rédige le rapport.", "show": "Le troisième, Vibe, de Mistral. Il analyse vos tableaux et rédige le rapport."},
+  {"id": "relire", "say": "Votre rôle ? Toujours relire avant d'envoyer.", "show": "Votre rôle ? Toujours relire avant d’envoyer."},
+  {"id": "cta", "speed": 0.95, "say": "Pour bien les utiliser, rendez-vous sur Training For Me, point F R.", "show": "Pour bien les utiliser, rendez-vous sur TrainingForMe.fr"}
+ ]
+}
