@@ -61,7 +61,7 @@
   {"id": "e1", "say": "Première erreur : une demande trop vague. Soyez précis.", "show": "Première erreur : une demande trop vague. Soyez précis."},
   {"id": "e2", "say": "Deuxième erreur : oublier le contexte. Dites pour qui, et pourquoi.", "show": "Deuxième erreur : oublier le contexte. Dites pour qui, et pourquoi."},
   {"id": "e3", "say": "Troisième erreur : partager des données confidentielles.", "show": "Troisième erreur : partager des données confidentielles."},
-  {"id": "e4", "say": "Quatrième erreur : tout croire. ChatGPT peut se tromper, alors vérifiez.", "show": "Quatrième erreur : tout croire. ChatGPT peut se tromper, alors vérifiez."},
+  {"id": "e4", "say": "Quatrième erreur : tout croire. Chat GPT peut se tromper, alors vérifiez.", "show": "Quatrième erreur : tout croire. ChatGPT peut se tromper, alors vérifiez."},
   {"id": "e5", "say": "Cinquième erreur : garder la première réponse. Relancez, précisez, corrigez.", "show": "Cinquième erreur : garder la première réponse. Relancez, précisez, corrigez."},
   {"id": "cta", "say": "Pour prendre les bons réflexes, rendez-vous sur Training For Me, point F R.", "show": "Pour prendre les bons réflexes, rendez-vous sur TrainingForMe.fr"}
  ]

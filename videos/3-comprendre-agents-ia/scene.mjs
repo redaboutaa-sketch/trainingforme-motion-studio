@@ -1,5 +1,5 @@
 // Scénario commun « Comprendre les agents IA » : arbre, chorégraphie et dessins, indépendants du moteur.
-import timing from './timing.json';
+import timing from './timing-origine.json';
 export const W=1080,H=1920,FPS=30,T=timing.dur;
 export const C={cream:'#f5f3ee',white:'#ffffff',line:'#d9d3c8',ink:'#121a24',ink2:'#3d4856',mute:'#5d6876',night:'#0c1726',night2:'#13233a',brand:'#1870b0',brandD:'#0e4e80',brandL:'#bed7e9',amber:'#f2a900',foot:'#c9d3df',green:'#15803d',greenS:'#dcfce7',amberS:'#fef3c7'};
 /* ---------- courbes (mêmes formules que GSAP) ---------- */

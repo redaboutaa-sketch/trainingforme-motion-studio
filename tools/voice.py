@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Voix off : synthèse locale, contrôle par reconnaissance vocale, calage mot à mot.
-usage : voice.py videos/<nom>   (lit script.json, écrit vo.wav et timing.json)"""
+"""Voix off : synthèse locale (Kyutai TTS 1.6B), contrôle par reconnaissance vocale, calage mot à mot.
+usage : voice.py videos/<nom> [identifiants de phrases à refaire]
+Lit script.json, garde les prises dans prises/, écrit vo.wav et timing.json. TFM_PRISES : nombre de prises (2 par défaut)."""
 import sys,json,glob,os,re,unicodedata,difflib,numpy as np,soundfile as sf,sherpa_onnx as s
 V=os.environ.get('TFM_VOICES',os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'voices'))+'/';D=sys.argv[1].rstrip('/')+'/';S=json.load(open(D+'script.json'))
 one=lambda p:glob.glob(V+p)[0]+'/'
-q=one('sherpa-onnx-supertonic-tts*')
-tts=s.OfflineTts(s.OfflineTtsConfig(model=s.OfflineTtsModelConfig(num_threads=4,supertonic=s.OfflineTtsSupertonicModelConfig(duration_predictor=q+'duration_predictor.int8.onnx',text_encoder=q+'text_encoder.int8.onnx',vector_estimator=q+'vector_estimator.int8.onnx',vocoder=q+'vocoder.int8.onnx',tts_json=q+'tts.json',unicode_indexer=q+'unicode_indexer.bin',voice_style=q+'voice.bin'))))
 d=one('sherpa-onnx-nemo-parakeet*')
 asr=s.OfflineRecognizer.from_transducer(encoder=d+'encoder.int8.onnx',decoder=d+'decoder.int8.onnx',joiner=d+'joiner.int8.onnx',tokens=d+'tokens.txt',num_threads=4,model_type='nemo_transducer')
 norm=lambda x:re.sub('[^a-z0-9]','',unicodedata.normalize('NFD',x.lower()))
@@ -15,21 +14,35 @@ def words(a,sr):
         if t.startswith(' ') or not w:w.append([t.strip(),ts])
         else:w[-1][0]+=t
     return w,st.result.text
-def say(x,seed_steps,speed):
-    g=s.GenerationConfig();g.sid=S.get('voice',1);g.num_steps=seed_steps;g.speed=speed;g.extra={'lang':'fr'}
-    r=tts.generate(x,g);a=np.array(r.samples);e=np.where(np.convolve(abs(a),np.ones(400)/400,'same')>.006)[0];return a[max(0,e[0]-600):e[-1]+1500],r.sample_rate
+K=os.environ.get('TFM_KYUTAI',V+'kyutai-tts-1.6b-en_fr').rstrip('/')+'/';VOIX=S.get('voix','5476_3103_000072-0001_enhanced');NP=int(os.environ.get('TFM_PRISES','2'));PR=D+'prises/'+VOIX+'/'
+def propre(a):
+    e=np.where(np.convolve(abs(a),np.ones(480)/480,'same')>.006)[0];return a[max(0,e[0]-600):e[-1]+1500] if len(e) else a
+def enregistrer(todo):   # todo : [(texte, fichier)] ; toutes les phrases d'un lot sont synthétisées ensemble
+    import torch;from moshi.models.loaders import CheckpointInfo;from moshi.models.tts import TTSModel
+    torch.manual_seed(int.from_bytes(os.urandom(3),'big') if len(sys.argv)>2 else 3)
+    ci=CheckpointInfo.from_hf_repo('local',moshi_weights=K+'dsm_tts_1e68beda@240.safetensors',mimi_weights=K+'tokenizer-e351c8d8-checkpoint125.safetensors',tokenizer=K+'tokenizer_spm_8k_en_fr_audio.model',config_path=K+'config.json')
+    m=TTSModel.from_checkpoint_info(ci,n_q=32,temp=.6,device='cpu',dtype=torch.float32)
+    for i in range(0,len(todo),8):
+        lot=todo[i:i+8];r=m.simple_generate([x for x,_ in lot],K+'voix/'+VOIX+'.wav.safetensors',cfg_coef=2.0,show_progress=False)
+        for a,(_,f) in zip(r,lot):sf.write(f,propre(a.float().numpy()),24000)
+        print('synthèse',min(i+8,len(todo)),'/',len(todo),flush=True)
+os.makedirs(PR,exist_ok=True);todo=[]
+for l in S['lines']:
+    have=glob.glob(PR+l['id']+'-*.wav')
+    if l['id'] in sys.argv[2:] or len(have)<NP:todo+=[(l['say'],f"{PR}{l['id']}-{len(have)+j}.wav") for j in range(NP*(3 if l['id'] in sys.argv[2:] else 1))]
+if todo:enregistrer(todo)
+if os.environ.get('TFM_SYNTHESE_SEULE'):sys.exit()
 t=0;out=[];W=[];L=[]
 for i,l in enumerate(S['lines']):
     disp=l['show'].split();disp=[w for w in disp if norm(w)];best=None
     want=norm(l.get('heard',l['show']))
-    for steps,dv in((16,0),(20,0),(16,-.04),(24,.03),(12,0),(18,-.07)):   # plusieurs prises, on garde la plus intelligible
-        a,sr=say(l['say'],steps,S.get('speed',1.0)*l.get('speed',1)+dv);w,tx=words(a,sr);sc=difflib.SequenceMatcher(None,want,norm(tx)).ratio()
-        if best is None or sc>best[0]:best=(sc,a,sr,w,tx)
-        if sc>.985:break
-    sc,a,sr,w,tx=best;a=a/abs(a).max()*.8;dur=len(a)/sr;t+=l.get('gap',.38 if i else .1)
+    for f in sorted(glob.glob(PR+l['id']+'-*.wav')):   # plusieurs prises, on garde la plus intelligible
+        a,sr=sf.read(f,dtype='float32');w,tx=words(a,sr);sc=difflib.SequenceMatcher(None,want,norm(tx)).ratio()
+        if best is None or sc>best[0]+.004:best=(sc,a,sr,w,tx)
+    sc,a,sr,w,tx=best;a=a/abs(a).max()*.8;dur=len(a)/sr;t+=l.get('gap',S.get('pause',.5) if i else .1)
     # calage : on aligne les caractères affichés sur les caractères reconnus, puis on lit l'instant du premier
     hc=[(c,w[j][1]+(( (w[j+1][1] if j+1<len(w) else dur)-w[j][1])*k/max(1,len(norm(w[j][0]))))) for j in range(len(w)) for k,c in enumerate(norm(w[j][0]))]
-    dc=[(c,j) for j,x in enumerate(disp) for c in norm(x)]
+    lu=l.get('lu',{});dc=[(c,j) for j,x in enumerate(disp) for c in norm(lu.get(re.sub('[^0-9]','',x),x))]
     m=difflib.SequenceMatcher(None,''.join(c for c,_ in dc),''.join(c for c,_ in hc),autojunk=False);st={}
     for b in m.get_matching_blocks():
         for z in range(b.size):st.setdefault(dc[b.a+z][1],hc[b.b+z][1])

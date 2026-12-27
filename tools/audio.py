@@ -58,7 +58,10 @@ def buzz(at,g=.14):a=t(.22);add(fx,np.sign(np.sin(2*np.pi*150*a))*np.exp(-a*16)*
 G=dict(whoosh=whoosh,pop=pop,click=click,ding=ding,keys=keys,roll=roll,buzz=buzz)
 for f in FX:G[f[0]](*f[1:])
 # --- voix devant : la musique s'efface sous la parole
-vo,_=sf.read(V+'/vo.wav');vo=np.pad(vo,(0,max(0,N-len(vo))))[:N]
+vo,fv=sf.read(V+'/vo.wav')
+if fv!=sr:vo=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',V+'/vo.wav','-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float) # la voix peut être en 24 kHz
+assert abs(len(vo)/sr-T)<.1,'la voix ne dure pas autant que le film'
+vo=np.pad(vo,(0,max(0,N-len(vo))))[:N]
 rms=np.sqrt(np.convolve(vo**2,np.ones(2205)/2205,'same'));e=np.clip(rms/.05,0,1);L=int(.5*sr);kk=np.exp(-np.arange(L)/(.14*sr));kk/=kk.sum();n2=1<<int(np.ceil(np.log2(N+L)))
 duck=1-.62*np.clip(np.fft.irfft(np.fft.rfft(e,n2)*np.fft.rfft(kk,n2),n2)[:N],0,1)
 fade=np.minimum(1,(T-np.arange(N)/sr)/.9)[:,None];mus=np.stack([lp(mus[:,c],9000) for c in(0,1)],1)

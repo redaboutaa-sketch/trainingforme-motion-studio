@@ -3,7 +3,10 @@
 - L'accroche nomme le sujet dans les deux premières secondes. Pas de « bonjour », pas de « dans cette vidéo ».
 - Écrire les nombres en toutes lettres dans `say`. Éviter les phrases de moins de quatre mots isolées : la voix les avale.
 - Bénéfice prudent et vérifiable : pas de promesse de revenu, de poste ou de certification.
-- Voix : Supertonic 2, voix féminine `sid 1`. La version 3 prononçait moins bien « chatbot ».
+- Voix validée après écoute le 27 décembre 2026 : Kyutai TTS 1.6B, voix `5476_3103_000072-0001_enhanced` (féminine, posée). Supertonic a été écartée : accent audible.
+- Une autre voix se choisit avec `"voix"` dans `script.json`, `"pause"` règle le silence entre deux phrases (0,5 s). Faire écouter des extraits avant tout changement.
+- Crédit obligatoire en publication : « Voix : Kyutai TTS 1.6B et CML-TTS, CC BY 4.0 ». Ne jamais présenter cette voix comme celle d'une personne réelle.
+- Si un nom est mal dit, le réécrire dans `say` (« Chat GPT ») : le sous-titre garde sa forme normale. Nombres affichés en chiffres : préciser leur lecture dans `lu`, par exemple `{"59": "cinquante-neuf"}`.
 - `voice.py` compare plusieurs prises à ce que la reconnaissance vocale entend. Sous 0,95, reformuler. Vérifier surtout l'adresse du site.
 - La reconnaissance vocale mesure l'intelligibilité, pas le naturel : une écoute humaine reste obligatoire.
 - Musique : tempo, accords, timbre et batterie propres à chaque film ; la première mesure tombe sur la phrase `depart`. Voix 10 à 12 dB au-dessus du reste, mixage final à -14 LUFS.

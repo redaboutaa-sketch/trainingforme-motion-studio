@@ -4,3 +4,5 @@ voices/
 build/
 out/
 mix.wav
+prises/
+__pycache__/

@@ -41,7 +41,7 @@ F.show('lk',ac+.08,.01).draw('lkp',ac+.08,.4).fx('whoosh',ac+.25,.4,.16,700,5000
 F.show('fm',fo-.1,.05).move('fm',fo-.1,ar+.15,[-300,60],[0,0],'p3o','p2io').press('na',ar+.18).fx('click',ar+.15,.45);F.k('na','bg',ar+.15,ar+.3,'#ffffff',C.amberS,'lin');
 F.canvas('pk',(c,t)=>{const y0=20,y1=150;const pks=[ar+.25,se-.05,se+.2,se+.45,se+.7,se+.95];for(const a of pks){const p=seg(t,a,a+.42,'p2io');if(p<=0||p>=1)continue;const y=mix(y0,y1,p);c.fillStyle=C.amber;c.beginPath();c.ellipse(100,y,15,15+Math.sin(p*Math.PI)*16,0,0,7);c.fill()}});
 F.press('nb',rp).k('nb','bg',rp-.02,rp+.15,'#ffffff',C.greenS,'lin').fx('ding',rp+.05,[78,83],.1);
-[pa-.05,se+.35,se+.75].forEach((a,i)=>{F.show('pl'+i,a,.03).move('pl'+i,a,a+.62,[0,0],[760,-430-i*70],'p2i','p2io').k('pl'+i,'r',a,a+.62,0,-14,'p2io').hide('pl'+i,a+.6,.02).fx('whoosh',a+.3,.45,.2,600,6000)});
+[pa-.05,se+.2,se+.45].forEach((a,i)=>{F.show('pl'+i,a,.03).move('pl'+i,a,a+.62,[0,0],[760,-430-i*70],'p2i','p2io').k('pl'+i,'r',a,a+.62,0,-14,'p2io').hide('pl'+i,a+.6,.02).fx('whoosh',a+.3,.45,.2,600,6000)});
 [0,1].forEach(i=>F.show('nx'+i,se-.1+i*.14,.05).slide('nx'+i,se-.1+i*.14,0,300,.45));
 ['na','nb'].forEach(i=>F.leave(i,S4.s-.44,-1080,0,.38));['lk','pk'].forEach(i=>F.hide(i,S4.s-.44,.1));F.leave('fm',S4.s-.44,-1080,0,.38);[0,1].forEach(i=>F.leave('nx'+i,S4.s-.42,-1080,0,.38));
 /* essais : un cas échoue, on corrige */
