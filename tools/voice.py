@@ -24,7 +24,7 @@ def elevenlabs(todo):   # une requête par phrase ; le total de caractères est 
     n=sum(len(x) for x,_ in todo);lim=int(os.environ.get('TFM_MAX_CARACTERES','2000'));print('ElevenLabs :',n,'caractères à synthétiser',flush=True)
     if n>lim:sys.exit(f'Arrêt : {n} caractères dépassent le plafond de {lim} (TFM_MAX_CARACTERES).')
     for x,f in todo:
-        q=dict(text=x,model_id=S.get('modele','eleven_multilingual_v2'))
+        q=dict(text=x,model_id=S.get('modele','eleven_v4'))
         if q['model_id']!='eleven_multilingual_v2':q['language_code']='fr'   # non pris en charge par multilingual_v2
         if 'reglages' in S:q['voice_settings']=S['reglages']
         rq=urllib.request.Request('https://api.elevenlabs.io/v1/text-to-speech/'+VOIX.split(':',1)[1]+'?output_format=mp3_44100_128',json.dumps(q).encode(),{'Content-Type':'application/json','xi-api-key':os.environ.get('ELEVENLABS_API_KEY','secret-reseau')})

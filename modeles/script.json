@@ -1,6 +1,7 @@
 {
  "title": "Titre du film",
  "style": "infographie",
+ "voix": "elevenlabs:RVSvUPdGobWOTgnlXLRP",
  "music": {"bpm": 104, "timbre": "pluck", "batterie": "pulse", "depart": "idee1", "graine": 1},
  "lines": [
   {"id": "hook", "say": "Phrase d'accroche.", "show": "Phrase d’accroche."},

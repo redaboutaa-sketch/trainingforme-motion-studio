@@ -11,8 +11,9 @@
 - La reconnaissance vocale mesure l'intelligibilité, pas le naturel : une écoute humaine reste obligatoire.
 - Musique : tempo, accords, timbre et batterie propres à chaque film ; la première mesure tombe sur la phrase `depart`. Voix 10 à 12 dB au-dessus du reste, mixage final à -14 LUFS.
 
-## Voix ElevenLabs (facultatif)
-- Dans `script.json` : `"voix": "elevenlabs:<identifiant de la voix>"`. Facultatifs : `"modele"` (par défaut `eleven_multilingual_v2`) et `"reglages"` (`voice_settings` de l'API).
+## Voix ElevenLabs (nouvelles vidéos)
+- Voix choisie le 27 décembre 2026 : « Rudy - Storyteller », masculine, `elevenlabs:RVSvUPdGobWOTgnlXLRP`, modèle `eleven_v4`. Le modèle de script la contient déjà. Sans clé `voix`, l'outil reprend la voix Kyutai locale, celle des cinq pilotes.
+- Dans `script.json` : `"voix": "elevenlabs:<identifiant de la voix>"`. Facultatifs : `"modele"` (par défaut `eleven_v4`) et `"reglages"` (`voice_settings` de l'API).
 - Chaque phrase consomme des crédits de l'abonnement. Une seule prise par phrase, jamais régénérée sans demande ; plafond de 2 000 caractères par lancement (`TFM_MAX_CARACTERES`).
 - La clé API ne va ni dans le dépôt ni dans une conversation : secret réseau de l'environnement (hôte `api.elevenlabs.io`, en-tête `xi-api-key`) ou variable `ELEVENLABS_API_KEY` sur un poste personnel.
 - Faire écouter un court extrait avant une vidéo complète. Garder « Voix générée par IA » ; le crédit Kyutai ne s'applique qu'à la voix Kyutai.

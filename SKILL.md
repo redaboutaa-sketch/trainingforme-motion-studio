@@ -6,7 +6,7 @@ description: Produire une vidéo motion design verticale TrainingForMe (TikTok, 
 # TrainingForMe : studio motion design
 
 Produit une vidéo de 25 à 40 s, 1080 × 1920, 30 images/s, MP4 H.264, à partir d'un sujet.
-Tout est local et sans abonnement : HyperFrames (rendu), Kyutai TTS (voix française), musique synthétisée.
+Rendu local : HyperFrames (rendu), voix ElevenLabs Rudy (abonnement existant) ou Kyutai TTS (locale), musique synthétisée.
 
 ## Où se trouve le studio
 
@@ -19,7 +19,7 @@ Dossier complet : `/mnt/project-files/trainingforme-motion-design/` (kit, outils
 - Aucun chiffre sans source vérifiée le jour même, et source affichée à l'écran.
 - Les noms d'outils IA changent : vérifier nom, fonction et offre gratuite avant d'écrire.
 - Ne jamais laisser croire que TrainingForMe délivre une certification officielle.
-- Mention « Voix générée par IA » dans le film et dans la légende, avec le crédit « Voix : Kyutai TTS 1.6B et CML-TTS, CC BY 4.0 ».
+- Mention « Voix générée par IA » dans le film et dans la légende, avec, pour la voix Kyutai seulement, le crédit « Voix : Kyutai TTS 1.6B et CML-TTS, CC BY 4.0 ».
 - Pas de faux logo ni de copie d'interface réelle : fenêtres neutres et données fictives.
 - 85/100 au minimum, puis validation humaine. Sans validation, le film n'est pas livrable.
 
@@ -28,7 +28,7 @@ Dossier complet : `/mnt/project-files/trainingforme-motion-design/` (kit, outils
 1. **Sujet et faits.** Une seule idée, un public (artisans, TPE, salariés), trois à cinq preuves vérifiées.
 2. **Style.** Choisir un des cinq styles de `references/storyboards.md` ; ne pas reprendre celui du film précédent.
 3. **Script.** `videos/<nom>/script.json`, 65 à 85 mots, modèles dans `references/scripts.md`, règles dans `references/narration.md`.
-4. **Voix.** `tools/voice.py videos/<nom>` : voix validée par défaut, ne pas en changer sans accord. Refaire toute phrase notée sous 0,95, puis relire la transcription.
+4. **Voix.** `tools/voice.py videos/<nom>` : voix Rudy (ElevenLabs, `eleven_v4`), déjà dans le modèle de script ; ne pas en changer sans accord. Elle consomme des crédits : annoncer le nombre de caractères. Refaire toute phrase notée sous 0,95, puis relire la transcription.
 5. **Film.** `videos/<nom>/film.mjs` avec le kit. Chaque mouvement s'accroche à un mot : `F.w('mot')`, jamais à une seconde écrite à la main. Composants : `references/composants.md`. Passages : `references/transitions.md`.
 6. **Aperçu.** `tools/build.mjs`, puis `tools/sheet.mjs` sur 24 instants. Regarder la planche, corriger, recommencer. Deux tours au minimum.
 7. **Son.** `tools/audio.py videos/<nom>` : musique propre au film, bruitages venus du film, voix devant.
