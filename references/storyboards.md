@@ -23,7 +23,7 @@ Pour : présenter des outils, un avant et après.
 
 ## 6. Montage nerveux façon anime : `videos/6-reveille-ton-niveau`
 Du bleu froid à l'ambre : accroche sombre, traversée de l'écran, personnage, deux regards face à face, déclic (négatif, blanc, noir), silhouette et aura, lignes de vitesse, typographie pure, signature. Coupes calées sur un tempo de 140 grâce aux `gap` de `script.json`.
-Pour : un public jeune, une promesse d'élan. Tutoiement admis pour ce style seulement. Personnage, œil et énergie : `dessin.mjs`. Jamais de personnage ni d'image d'une œuvre existante. Pas plus de trois éclairs par seconde.
+Pour : un public jeune, une promesse d'élan. Tutoiement admis pour ce style seulement. Personnage, œil et énergie : `heros.mjs` et `dessin.mjs`. Jamais de personnage ni d'image d'une œuvre existante. Pas plus de trois éclairs par seconde.
 
 ## Fiche à remplir
 Sujet, public, promesse, style, objet porteur, puis par scène : phrase dite, mot d'ancrage, ce qui bouge, ce qui reste, transition et sa cause.
