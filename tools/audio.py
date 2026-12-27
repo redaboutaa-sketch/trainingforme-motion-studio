@@ -22,14 +22,15 @@ def pluck(m,d=.7):a=t(d);f=hz(m);return sum(np.sin(2*np.pi*f*k*a)*np.exp(-a*(5+3
 def marimba(m,d=.6):a=t(d);f=hz(m);return (np.sin(2*np.pi*f*a)*np.exp(-a*8)+.35*np.sin(2*np.pi*f*3.93*a)*np.exp(-a*26)+.1*np.sin(2*np.pi*f*9.2*a)*np.exp(-a*60))*np.minimum(1,a/.002)
 def piano(m,d=2.2):a=t(d);f=hz(m);return sum(np.sin(2*np.pi*f*k*(1+.0004*k*k)*a+k)*np.exp(-a*(1.5+.9*k))/k**1.5 for k in range(1,9))*np.minimum(1,a/.004)*np.minimum(1,(d-a)/.1)
 def touche(m,d=.34):a=t(d);f=hz(m);return lp(sum(np.sin(2*np.pi*f*k*a*(1+c))/k for k in range(1,9) for c in(-.002,.002))*np.exp(-a*9)*np.minimum(1,a/.006),2600)*.6
-TI=dict(pluck=pluck,marimba=marimba,piano=piano,touche=touche)
+def cloche(m,d=.32):a=t(d);f=hz(m);return lp(np.sign(np.sin(2*np.pi*f*a))+.7*np.sign(np.sin(2*np.pi*f*1.483*a)),4200)*np.exp(-a*13)*np.minimum(1,a/.002)*.38
+TI=dict(cloche=cloche,pluck=pluck,marimba=marimba,piano=piano,touche=touche)
 def pad(ms,d):a=t(d);return sum(np.sin(2*np.pi*hz(m)*a*(1+c)+c*900)+.35*np.sin(4*np.pi*hz(m)*a*(1+c)) for m in ms for c in(-.0015,.0015))*np.minimum(1,a/.5)*np.minimum(1,(d-a)/.6)/len(ms)
 def bass(m,d):a=t(d);return np.tanh(1.4*np.sin(2*np.pi*hz(m)*a))*np.minimum(1,a/.01)*np.minimum(1,(d-a)/.05)
 # --- musique : la première mesure pleine tombe exactement sur la phrase « depart »
 mus=np.zeros((N,2));bpm=M.get('bpm',104);b=60/bpm;bar=4*b;P=M.get('accords',[[[62,66,69,73],38],[[59,62,66,69],35],[[55,59,62,66],31],[[57,61,64,69],33]]);ins=TI[M.get('timbre','pluck')];bat=M.get('batterie','pulse')
 start=next(l['s'] for l in TM['lines'] if l['id']==M.get('depart',TM['lines'][1]['id']))-.05
 off=start-bar*np.ceil(start/bar);nb=int((T-off)/bar)+1
-DR={'pulse':dict(k=(0,1,2,3),h=(.5,1.5,2.5,3.5),c=(),r=()),'punch':dict(k=(0,1.5,2.5),h=(0,.5,1,1.5,2,2.5,3,3.5),c=(1,3),r=()),'groove':dict(k=(0,1.75,2),h=(.5,1.5,2.5,3.5),c=(3,),r=(1,2.75)),'air':dict(k=(0,2),h=(1.5,3.5),c=(),r=(3,))}[bat]
+DR={'pulse':dict(k=(0,1,2,3),h=(.5,1.5,2.5,3.5),c=(),r=()),'punch':dict(k=(0,1.5,2.5),h=(0,.5,1,1.5,2,2.5,3,3.5),c=(1,3),r=()),'groove':dict(k=(0,1.75,2),h=(.5,1.5,2.5,3.5),c=(3,),r=(1,2.75)),'hype':dict(k=(0,.75,2.5),h=(0,.5,1,1.5,2,2.5,3,3.25,3.5,3.75),c=(2,),r=(1.75,3.5)),'air':dict(k=(0,2),h=(1.5,3.5),c=(),r=(3,))}[bat]
 AR=M.get('motif',[0,2,1,3,2,1,3,2])
 for i in range(nb):
     at=off+i*bar;ch,ro=P[i%len(P)];end=at+bar>T-1.0;full=at>=start-.01
@@ -55,7 +56,9 @@ def ding(at,ms=(74,78,81),g=.12):[add(fx,pluck(m,1.2),at+i*.07,g,.2*(-1)**i) for
 def keys(at,d):[click(at+i*.052,.07+.05*rng.random()) for i in range(int(d/.052))]
 def roll(at,d):[add(fx,rim(),at+d*(i/40)**.9,.035+.03*i/40,(i%5-2)*.2) for i in range(40)]
 def buzz(at,g=.14):a=t(.22);add(fx,np.sign(np.sin(2*np.pi*150*a))*np.exp(-a*16)*.4,at,g)
-G=dict(whoosh=whoosh,pop=pop,click=click,ding=ding,keys=keys,roll=roll,buzz=buzz)
+def impact(at,g=.5):a=t(1.1);add(fx,np.tanh(2.2*np.sin(2*np.pi*(38*a+70*(1-np.exp(-a*18))/18)))*np.exp(-a*4.2),at,g*.75);n=t(.5);add(fx,bp(rng.standard_normal(len(n)),200,7000)*np.exp(-n*13),at,g*.4)
+def riser(at,d=1.2,g=.16):a=t(d);p=a/d;x=rng.standard_normal(len(a));add(fx,(bp(x,300,1500)*(1-p)+bp(x,1500,9000)*p+.35*np.sin(2*np.pi*(180*a+520*a*p*p)))*p**2.4,at-d,g)
+G=dict(impact=impact,riser=riser,whoosh=whoosh,pop=pop,click=click,ding=ding,keys=keys,roll=roll,buzz=buzz)
 for f in FX:G[f[0]](*f[1:])
 # --- voix devant : la musique s'efface sous la parole
 vo,fv=sf.read(V+'/vo.wav')

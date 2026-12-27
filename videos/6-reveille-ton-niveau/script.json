@@ -1,0 +1,124 @@
+{
+ "title": "Réveille ton niveau",
+ "style": "edit anime",
+ "voix": "elevenlabs:RVSvUPdGobWOTgnlXLRP",
+ "pause": 0.3,
+ "tail": 2.25,
+ "music": {
+  "bpm": 140,
+  "timbre": "cloche",
+  "batterie": "hype",
+  "depart": "ia",
+  "graine": 6,
+  "niveau": 0.68,
+  "accords": [
+   [
+    [
+     62,
+     65,
+     69,
+     74
+    ],
+    38
+   ],
+   [
+    [
+     58,
+     62,
+     65,
+     70
+    ],
+    34
+   ],
+   [
+    [
+     53,
+     60,
+     65,
+     69
+    ],
+    29
+   ],
+   [
+    [
+     60,
+     64,
+     67,
+     72
+    ],
+    36
+   ]
+  ],
+  "motif": [
+   0,
+   null,
+   2,
+   3,
+   null,
+   2,
+   1,
+   null
+  ]
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Tu scrolles. Encore. Et encore.",
+   "show": "Tu scrolles. Encore. Et encore.",
+   "gap": 0.1
+  },
+  {
+   "id": "ecran",
+   "say": "Et si tu passais de l'autre côté de l'écran ?",
+   "show": "Et si tu passais de l’autre côté de l’écran ?",
+   "gap": 0.379
+  },
+  {
+   "id": "idees",
+   "say": "Des idées, tu en as déjà.",
+   "show": "Des idées, tu en as déjà.",
+   "gap": 0.451
+  },
+  {
+   "id": "declic",
+   "say": "Il te manque juste le déclic.",
+   "show": "Il te manque juste le déclic.",
+   "gap": 0.453
+  },
+  {
+   "id": "ia",
+   "say": "L'IA ? Apprends à la piloter.",
+   "show": "L’IA ? Apprends à la piloter.",
+   "gap": 0.851
+  },
+  {
+   "id": "site",
+   "say": "Ton site ? Apprends à le créer.",
+   "show": "Ton site ? Apprends à le créer.",
+   "gap": 0.581
+  },
+  {
+   "id": "projet",
+   "say": "Ton projet ? Lance-le !",
+   "show": "Ton projet ? Lance-le !",
+   "gap": 0.303
+  },
+  {
+   "id": "duree",
+   "say": "Quatorze heures de formation, sur deux jours, et tu passes à l'action.",
+   "show": "14 heures de formation, sur 2 jours, et tu passes à l’action.",
+   "heard": "Quatorze heures de formation, sur deux jours, et tu passes à l'action.",
+   "lu": {
+    "14": "quatorze",
+    "2": "deux"
+   },
+   "gap": 0.603
+  },
+  {
+   "id": "cta",
+   "say": "Réveille ton niveau, sur Training For Me, point F R.",
+   "show": "Réveille ton niveau, sur TrainingForMe.fr",
+   "gap": 0.826
+  }
+ ]
+}

@@ -17,3 +17,4 @@
 - Chaque phrase consomme des crédits de l'abonnement. Une seule prise par phrase, jamais régénérée sans demande ; plafond de 2 000 caractères par lancement (`TFM_MAX_CARACTERES`).
 - La clé API ne va ni dans le dépôt ni dans une conversation : secret réseau de l'environnement (hôte `api.elevenlabs.io`, en-tête `xi-api-key`) ou variable `ELEVENLABS_API_KEY` sur un poste personnel.
 - Faire écouter un court extrait avant une vidéo complète. Garder « Voix générée par IA » ; le crédit Kyutai ne s'applique qu'à la voix Kyutai.
+- Pour un montage nerveux : timbre `cloche`, batterie `hype`, bruitages `impact` et `riser`. Ne jamais poser un `impact` sur un mot clé : il le masque.
