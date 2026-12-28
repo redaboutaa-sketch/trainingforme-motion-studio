@@ -1,0 +1,22 @@
+{
+ "title": "Ces billets partent chez votre concurrent",
+ "style": "billets en 3D",
+ "voix": "elevenlabs:RVSvUPdGobWOTgnlXLRP",
+ "pause": 0.34,
+ "tail": 2.5,
+ "music": {"bpm": 96, "timbre": "piano", "batterie": "hype", "depart": "part", "graine": 11, "niveau": 0.8,
+  "accords": [[[57,60,64,69],33],[[53,57,60,65],29],[[50,57,62,65],38],[[52,56,59,64],28]],
+  "motif": [0, 2, null, 3, 1, null, 2, null]},
+ "lines": [
+  {"id": "hook", "say": "Regardez bien ces billets.", "show": "Regardez bien ces billets.", "gap": 0.1},
+  {"id": "part", "say": "Ils partent chez votre concurrent.", "show": "Ils partent chez votre concurrent."},
+  {"id": "pourquoi", "say": "Pourquoi ? Un client vous a cherché en ligne. Il ne vous a pas trouvé.", "show": "Pourquoi ? Un client vous a cherché en ligne. Il ne vous a pas trouvé."},
+  {"id": "depense", "say": "Un billet, ça se dépense une fois.", "show": "Un billet, ça se dépense une fois.", "gap": 0.6},
+  {"id": "reste", "say": "Une compétence, elle, vous reste.", "show": "Une compétence, elle, vous reste."},
+  {"id": "site", "say": "Alors, apprenez à créer votre site avec l'IA, et à vous rendre visible près de chez vous.", "show": "Alors, apprenez à créer votre site avec l’IA, et à vous rendre visible près de chez vous.", "gap": 0.5},
+  {"id": "duree", "say": "Quatorze heures de formation, sur deux jours.", "show": "14 heures de formation, sur 2 jours.", "heard": "Quatorze heures de formation, sur deux jours.", "lu": {"14": "quatorze", "2": "deux"}, "gap": 0.5},
+  {"id": "fortune", "say": "On ne vous promet pas la fortune.", "show": "On ne vous promet pas la fortune.", "gap": 0.5},
+  {"id": "methode", "say": "On vous apprend la méthode.", "show": "On vous apprend la méthode."},
+  {"id": "cta", "say": "Faites-vous trouver, sur Training For Me, point F R.", "show": "Faites-vous trouver, sur TrainingForMe.fr", "gap": 1.5}
+ ]
+}

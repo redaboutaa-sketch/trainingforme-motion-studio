@@ -32,3 +32,14 @@ L'aperçu animé est `build/apercus/<nom>.html` : cliquer pour lancer le son.
 - La télémétrie est coupée dans `render.sh`. La couper aussi pour les commandes manuelles : `HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1`.
 - Le flou de mouvement est natif (`data-motion-blur="on"`).
 - Alertes du contrôleur à ignorer : `container_overflow` sur les titres masqués, `line_unread` sur les sous-titres mot à mot, `canvas_content_at_edge` sur le cadran. Traiter les autres.
+
+## Plan 3D (facultatif)
+Un film peut avoir un décor 3D : `videos/<nom>/scene3d.mjs` exporte `creer(canvas)`, qui renvoie `image(t)` et `finesse(t)` (sous-images de flou). Modèle : `7-billets-concurrent`.
+```bash
+node tools/plan3d.mjs <nom> images essais 0 1.5 3   # vues d'essai
+node tools/plan3d.mjs <nom> video                   # build/<nom>/plan.mp4, repris automatiquement par build.mjs
+```
+Le calcul reprend où il s'est arrêté ; effacer `build/<nom>/plan/*.jpg` après un changement de scène. Environ 5 minutes pour 32 s sur quatre cœurs. `TFM_CRF=20` allège le MP4 final.
+
+## Billets
+Toujours les billets fictifs de `billet.mjs` : la BCE encadre la reproduction des billets en euros (décision BCE/2013/10), y compris les dessins trop ressemblants. Garder « Billets fictifs » à l'écran et ne promettre aucun gain.
