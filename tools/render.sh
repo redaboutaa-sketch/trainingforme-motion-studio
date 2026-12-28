@@ -3,4 +3,4 @@
 set -euo pipefail
 R="$(cd "$(dirname "$0")/.." && pwd)"; HF="${TFM_HF:-$R/node_modules/.bin/hyperframes}"; V="$(basename "$1")"
 export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1 HYPERFRAMES_NO_UPDATE_CHECK=1
-mkdir -p "$R/out"; cd "$R/build/$V"; "$HF" render -o "$R/out/$V.mp4" --crf 16 --quiet
+mkdir -p "$R/out"; cd "$R/build/$V"; "$HF" render -o "$R/out/$V.mp4" --crf "${TFM_CRF:-16}" --quiet
